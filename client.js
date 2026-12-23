@@ -2,7 +2,8 @@ import {
     Client,
     Options,
     ActivityType,
-    GatewayIntentBits
+    GatewayIntentBits,
+    Collection
 } from 'discord.js';
 
 export const client = new Client({
@@ -32,3 +33,6 @@ export const client = new Client({
         }
     }
 });
+
+client.commands = new Collection();
+client.cooldowns = new Collection();
