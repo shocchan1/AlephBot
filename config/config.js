@@ -8,6 +8,8 @@ function requireEnv(key) {
     return value;
 }
 
+const mongoUri = config.app.environment === 'development' ? 'MONGO_URI_DEV' : 'MONGO_URI_PROD';
+
 export const config = Object.freeze({
     discord: Object.freeze({
         token: requireEnv('DISCORD_TOKEN'),
@@ -18,5 +20,8 @@ export const config = Object.freeze({
     app: Object.freeze({
         logLevel: requireEnv('LOG_LEVEL') || 'info',
         environment: requireEnv('ENV') || 'development'
+    }),
+    database: Object.freeze({
+        uri: requireEnv(mongoUri)
     })
 });
