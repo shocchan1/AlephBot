@@ -1,6 +1,7 @@
-import { logger } from '../utils/log.js';
+import { log } from '../utils/log.js';
 import { findFiles } from '../utils/findFiles.js';
-import { pathToFileURL } from 'path';
+
+const logging = log({ system: 'mainSys', service: 'eventHandler' });
 
 export async function loadEvents(client) {
     const items = await findFiles('events');
@@ -10,7 +11,7 @@ export async function loadEvents(client) {
         const { default: event } = await import(item);
 
         if (!event.name || typeof event.execute !== 'function') {
-            logger.warn({ item }, 'Some events got skipped due to property of "name" or "execute" absence.');
+            logging.warn({ item }, 'Some events got skipped due to property of "name" or "execute" absence.');
             continue;
         }
 
@@ -23,5 +24,5 @@ export async function loadEvents(client) {
         loaded++;
     }
 
-    logger.info({ count: loaded }, 'Successfully loaded the list of events.');
+    logging.info({ count: loaded }, 'Successfully loaded the list of events.');
 }

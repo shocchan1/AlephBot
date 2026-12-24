@@ -1,10 +1,12 @@
 import { Events } from 'discord.js';
-import { logger } from '../utils/log.js';
+import { log } from '../utils/log.js';
+
+const logging = log({ system: 'events', service: 'clientgReady' });
 
 export default {
     name: Events.ClientReady,
     once: true,
     execute(client) {
-        logger.info({ tag: client.user.tag }, 'Bot is online!');
+        logging.info({ tag: client.user.tag }, 'Bot is online!');
     }
 }
