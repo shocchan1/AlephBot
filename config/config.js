@@ -8,7 +8,17 @@ function requireEnv(key) {
     return value;
 }
 
-const mongoUri = config.app.environment === 'development' ? 'MONGO_URI_DEV' : 'MONGO_URI_PROD';
+function mongoUriSelection() {
+    const env = requireEnv('ENV');
+
+    if (env === 'development') {
+        const mongoUriDev = requireEnv('MONGO_URI_DEV');
+        return mongoUriDev;
+    } else {
+        const mongoUriProd = requireEnv('MONGO_URI_PROD');
+        return mongoUriProd;
+    }
+}
 
 export const config = Object.freeze({
     discord: Object.freeze({
@@ -22,6 +32,6 @@ export const config = Object.freeze({
         environment: requireEnv('ENV') || 'development'
     }),
     database: Object.freeze({
-        uri: requireEnv(mongoUri)
+        uri: mongoUriSelection()
     })
 });
