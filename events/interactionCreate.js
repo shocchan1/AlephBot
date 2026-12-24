@@ -1,6 +1,7 @@
 import { Events } from 'discord.js';
 import { log } from '../utils/log.js';
 import { AppError } from '../errors/AppError.js';
+import { replyEphemeral } from '../utils/replyEphemeral.js';
 
 const logging = log({ system: 'events', service: 'interactionCreate' });
 
@@ -21,11 +22,13 @@ export default {
         } catch (e) {
             if (e instanceof AppError || e.isOperational) {
                 logging.warn({ code: e.code, command: interaction.commandName }, e.message);
+
+                await replyEphemeral(interaction, e.message);
                 return;
             }
 
-            logging.error({ e, command: interaction.commandName }, 'Unexpected error while executing the command.');
-            return;
+            logging.error({ e, command: interaction.commandName }, 'Unexpected error happened while executing the command.');
+            await replyEphemeral(interaction, 'Unexpexted error happened while executing the command.');
         }
     }
 }
