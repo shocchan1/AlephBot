@@ -1,7 +1,7 @@
 import { REST, Routes } from 'discord.js';
-import { config } from './config/config';
-import { log } from './utils/log';
-import { findFiles } from './utils/findFiles';
+import { config } from './config/config.js';
+import { log } from './utils/log.js';
+import { findFiles } from './utils/findFiles.js';
 
 const logging = log({ system: 'mainSys', service: 'deployCommands' });
 
