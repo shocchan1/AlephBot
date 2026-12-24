@@ -2,6 +2,7 @@ import { Events } from 'discord.js';
 import { log } from '../utils/log.js';
 import { AppError } from '../errors/AppError.js';
 import { replyEphemeral } from '../utils/replyEphemeral.js';
+import { cooldownChecker } from "../utils/cooldownChecker.js";
 
 const logging = log({ system: 'events', service: 'interactionCreate' });
 
@@ -15,6 +16,14 @@ export default {
         if (!command) {
             logging.warn({ command: interaction.commandName }, 'The command was not found in the database.');
             return;
+        }
+
+        const commandCooldown = cooldownChecker(interaction, command);
+        if (commandCooldown) {
+            return replyEphemeral(
+                interaction,
+                `Please wait a minute before doing \`/${command.data.name}\` again. <t:${commandCooldown}:R>.`
+            );
         }
 
         try {

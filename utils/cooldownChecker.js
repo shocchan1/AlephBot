@@ -1,7 +1,7 @@
 import { Collection, time } from "discord.js";
 import { config } from "../config/config.js";
 
-function cooldownChecker(interaction, command) {
+export function cooldownChecker(interaction, command) {
     const { cooldowns } = interaction.client;
     const commandName = command.data.name;
 
