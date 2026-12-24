@@ -6,7 +6,7 @@ const targets = [
     {
         target: 'pino-roll',
         options: {
-            file: path.join('logs', 'bot'),
+            file: path.join('logs', 'bot.jsonl'),
             extension: '.jsonl',
             frequency: 'daily',
             size: '1m',
