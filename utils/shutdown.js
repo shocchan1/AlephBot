@@ -6,7 +6,7 @@ const logger = log({ system: 'mainSys', service: 'globalCrashHandler' });
 export function registerShutdown({ client, server, db } = {}) {
     async function shutdown(reason, exitCode = 0) {
         if (isShuttingDown) return;
-
+        isShuttingDown = true;
         logger.warn({ reason }, 'Shutting down the app...');
 
         setTimeout(() => {
@@ -25,7 +25,7 @@ export function registerShutdown({ client, server, db } = {}) {
                 logger.info('Successfully closing Discord client.');
             }
 
-            if (db.connection.readyState === 1) {
+            if (db?.connection?.readyState === 1) {
                 await db.disconnect();
                 logger.info('Successfully closing database.')
             }
@@ -34,7 +34,7 @@ export function registerShutdown({ client, server, db } = {}) {
             logger.flush();
             process.exit(exitCode);
         } catch (e) {
-            logger.error({ err: e.message }, 'Something unexpected happened when shutting down the bot.');
+            logger.error({ err: e }, 'Something unexpected happened when shutting down the bot.');
             logger.flush();
             process.exit(1);
         }
