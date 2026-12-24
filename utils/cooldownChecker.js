@@ -17,7 +17,8 @@ export function cooldownChecker(interaction, command) {
         const timeExpires = timestamps.get(interaction.user.id) + cooldownMs;
 
         if (now < timeExpires) {
-            return Math.round(timeExpires / 1_000);
+            const minus = timeExpires - now;
+            return Math.round(minus / 1_000);
         }
     }
 

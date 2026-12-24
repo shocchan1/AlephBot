@@ -22,7 +22,7 @@ export default {
         if (commandCooldown) {
             return replyEphemeral(
                 interaction,
-                `Please wait a minute before doing \`/${command.data.name}\` again. <t:${commandCooldown}:R>.`
+                `Please wait a minute before doing \`/${command.data.name}\` again. Try again in ${commandCooldown} second(s).`
             );
         }
 
