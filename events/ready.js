@@ -6,7 +6,7 @@ const logging = log({ system: 'events', service: 'clientgReady' });
 export default {
     name: Events.ClientReady,
     once: true,
-    execute(client) {
+    async execute(client) {
         logging.info({ tag: client.user.tag }, 'Bot is online!');
     }
 }
