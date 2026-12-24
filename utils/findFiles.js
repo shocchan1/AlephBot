@@ -4,7 +4,7 @@ import { readdir } from 'fs/promises';
 
 export async function findFiles(dir) {
     const files = [];
-    const root = join(import.meta.dirname, '..', dir);
+    const root = path.join(import.meta.dirname, '..', dir);
     const items = await readdir(root, { withFileTypes: true, recursive: true });
     
     for (const item of items) {
