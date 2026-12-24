@@ -7,7 +7,7 @@ import { connectDB } from "./database/connection.js";
 
 await loadCommands(client);
 await loadEvents(client);
-await connectDB();
+const db = await connectDB();
 
-registerShutdown({ client });
+registerShutdown({ client, db });
 await client.login(config.discord.token);
