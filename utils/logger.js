@@ -1,11 +1,13 @@
 import pino from 'pino';
 import { config } from '../config/config.js';
+import path from 'path';
 
 const targets = [
     {
         target: 'pino-roll',
         options: {
-            file: 'json',
+            file: path.join('logs', 'bot'),
+            extension: '.jsonl',
             frequency: 'daily',
             size: '1m',
             dateFormat: 'yyyy-MM-dd',
@@ -23,7 +25,7 @@ if (config.app.environment !== 'production') {
         target: 'pino-pretty',
         options: {
             colorize: true,
-            translateTime: 'SYS:yyy-mm-dd HH:MM:ss',
+            translateTime: 'SYS:yyyy-mm-dd HH:MM:ss',
             ignore: 'pid,hostname'
         }
     });
