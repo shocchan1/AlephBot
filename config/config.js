@@ -12,7 +12,8 @@ export const config = Object.freeze({
     discord: Object.freeze({
         token: requireEnv('DISCORD_TOKEN'),
         clientId: requireEnv('CLIENT_ID'),
-        devGuildId: requireEnv('GUILD_ID') || null
+        devGuildId: requireEnv('GUILD_ID') || null,
+        cooldown: 3
     }),
     app: Object.freeze({
         logLevel: requireEnv('LOG_LEVEL') || 'info',
