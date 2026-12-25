@@ -1,7 +1,12 @@
 import {
     ActionRowBuilder,
+    ChannelSelectMenuBuilder,
+    RoleSelectMenuBuilder,
     StringSelectMenuBuilder,
-    StringSelectMenuOptionBuilder
+    StringSelectMenuOptionBuilder,
+    ChannelType,
+    ButtonBuilder,
+    ButtonStyle
 } from "discord.js";
 import { BotContainer } from "../../utils/botContainer.js";
 
@@ -44,5 +49,68 @@ export function buildConfigPanel(cfg) {
         .addText(summary)
         .addDivider()
         .addActionRowComponents(row)
+        .addWatermark();
+}
+
+const MODULE_META = {
+    welcome: {
+        title: 'Welcome Message',
+        targetType: 'channel',
+        field: 'channelId'
+    },
+    autoRole: {
+        title: 'Auto-Role',
+        targetType: 'role',
+        field: 'roleId'
+    },
+    auditLog: {
+        title: 'Audit Log',
+        targetType: 'channel',
+        field: 'channelId'
+    }
+}
+
+export function buildModulePanel(cfg, moduleName) {
+    const meta = MODULE_META[moduleName];
+    const modcfg = cfg[moduleName];
+
+    const targetValue = modcfg[meta.field]
+        ? meta.targetType === 'role'
+            ? `<@&${modcfg[meta.field]}>`
+            : `<#${modcfg[meta.field]}>`
+        : 'Not set';
+
+    const texts = [
+        `### ${meta.title}`,
+        `- **Status:** ${modcfg.enabled ? 'Enabled' : 'Disabled'}`,
+        `- **Target ${modcfg.targetType === 'role' ? 'Role' : 'Channel'}:** ${targetValue}`
+    ];
+
+    const targetPicker = meta.targetType === 'role'
+        ? new RoleSelectMenuBuilder()
+            .setCustomId(`config:target:${moduleName}`)
+            .setPlaceholder('Select a role...')
+        : new ChannelSelectMenuBuilder()
+            .setCustomId(`config:target:${moduleName}`)
+            .setPlaceholder('Select a channel...')
+            .setChannelTypes(ChannelType.GuildText);
+
+    const toggleBtn = new ButtonBuilder()
+        .setCustomId(`config:toggle:${moduleName}`)
+        .setLabel(modcfg.enabled ? 'Disable' : 'Enable')
+        .setStyle(modcfg.enabled ? ButtonStyle.Danger : ButtonStyle.Success);
+
+    const backBtn = new ButtonBuilder()
+        .setCustomId(`config:back`)
+        .setLabel('Back')
+        .setStyle(ButtonStyle.Secondary);
+
+    return new BotContainer()
+        .addText(texts)
+        .addDivider()
+        .addActionRowComponents(
+            new ActionRowBuilder().addComponents(targetPicker),
+            new ActionRowBuilder().addComponents(toggleBtn, backBtn)
+        )
         .addWatermark();
 }
