@@ -23,6 +23,7 @@ export default {
         const cfg = await getGuildConfig(interaction.guild.id);
         const panel = buildConfigPanel(cfg);
 
+        console.log(JSON.stringify(panel.toJSON(), null, 2));
         await interaction.reply(panel.toPayLoad({ ephemeral: true }));
     }
 }

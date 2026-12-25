@@ -6,8 +6,8 @@ import {
 import { BotContainer } from "../../utils/botContainer.js";
 
 function statusBadge(enabled) {
-    return enabled === true ? 'Enabled' : 'Disabled'
-};
+    return enabled ? 'Enabled' : 'Disabled';
+}
 
 export function buildConfigPanel(cfg) {
     const summary = [

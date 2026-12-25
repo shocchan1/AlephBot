@@ -33,7 +33,8 @@ export class BotContainer extends ContainerBuilder {
     }
 
     addWatermark(text = 'AlephBotVAlpha') {
-        return this.addText(`-# ${text}`);
+        this.addText(`-# ${text}`);
+        return this;
     }
 
     addGalery(urls) {
@@ -59,7 +60,7 @@ export class BotContainer extends ContainerBuilder {
 
     toPayLoad({ ephemeral = false } = {}) {
         return {
-            component: [this],
+            components: [this],
             flags: ephemeral
                 ? [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral]
                 : MessageFlags.IsComponentsV2

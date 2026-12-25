@@ -6,7 +6,7 @@ const ALLOWED_GUILD_MODULES = new Set(['welcome', 'autoRole', 'auditLog']);
 export async function getGuildConfig(guildId) {
     return GuildConfig.findOneAndUpdate(
         { guildId },
-        { $setOnInsert: guildId },
+        { $setOnInsert: { guildId } },
         {
             upsert: true,
             returnDocument: 'after',
