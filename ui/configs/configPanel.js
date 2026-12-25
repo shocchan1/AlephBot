@@ -3,7 +3,7 @@ import {
     StringSelectMenuBuilder,
     StringSelectMenuOptionBuilder
 } from "discord.js";
-import { BotContainer } from "../utils/botContainer.js";
+import { BotContainer } from "../../utils/botContainer.js";
 
 function statusBadge(enabled) {
     return enabled === true ? 'Enabled' : 'Disabled'

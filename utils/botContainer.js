@@ -10,7 +10,7 @@ import {
     MessageFlags
 } from "discord.js";
 
-class BotContainer extends ContainerBuilder {
+export class BotContainer extends ContainerBuilder {
     constructor(data) {
         super(data);
         this.setAccentColor(0xFFA500);
