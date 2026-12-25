@@ -67,6 +67,10 @@ export class BotContainer extends ContainerBuilder {
         };
     }
 
+    toUpdatePayload() {
+        return { components: [this] };
+    }
+
     static success(title, description) {
         return new BotContainer()
             .setAccentColor(0x57F287)
