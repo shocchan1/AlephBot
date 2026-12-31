@@ -1,5 +1,4 @@
 import { createChildLogger } from "../utils/log.js";
-import mongoose from "mongoose";
 
 const log = createChildLogger({ system: 'mainSys', module: 'ShutdownManager' });
 
