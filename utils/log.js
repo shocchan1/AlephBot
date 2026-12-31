@@ -1,5 +1,5 @@
 import { pino } from "../config/pino.js";
 
-export function createChildLogger({ system, module, ...message } = {}) {
-    return pino.child({ system, module, ...message });
+export function createChildLogger({ system, module } = {}) {
+    return pino.child({ system, module });
 }
