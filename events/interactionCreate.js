@@ -19,6 +19,19 @@ export default {
                 return;
             }
 
+            const key = `cmd:${interaction.commandName}:${interaction.user.id}`;
+            const cooldown = interaction.client.cooldowns.get(key);
+            const now = Date.now();
+            const durationMs = (command.cooldown ?? 3) * 1_000;
+
+            if (cooldown && now < cooldown) {
+                const remaining = ((cooldown - now) / 1_000);
+                return AppError.errorReply(interaction, `Please wait for ${remaining} before using the same command again.`);
+            }
+
+            interaction.client.cooldowns.set(key, now + durationMs);
+            setTimeout(() => interaction.client.cooldowns.delete(key), durationMs).unref();
+
             try {
                 await command.execute(interaction);
             } catch (err) {
