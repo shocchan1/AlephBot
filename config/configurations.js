@@ -9,6 +9,7 @@ export const config = Object.freeze({
         mongoURI: process.env.NODE_ENV === 'development'
             ? process.env.MONGO_URI_DEV
             : process.env.MONGO_URI_PROD,
-        logLvl: process.env.LOG_LEVEL ?? 'info'
+        logLvl: process.env.LOG_LEVEL ?? 'info',
+        environment: process.env.NODE_ENV ?? 'development'
     })
 });
