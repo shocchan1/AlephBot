@@ -5,7 +5,7 @@ import { pathToFileURL } from "url";
 export function fileReader(dirName) {
     const files = [];
     
-    const pathFolder = path.join(import.meta.dirname, dirName);
+    const pathFolder = path.resolve(dirName);
     const items = readdirSync(pathFolder, {
         withFileTypes: true,
         recursive: true
