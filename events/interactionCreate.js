@@ -1,0 +1,34 @@
+import { Events } from "discord.js";
+import { createChildLogger } from "../utils/log.js";
+import { AppError } from "../errors/AppError.js";
+
+const log = createChildLogger({
+    system: 'event',
+    module: 'InteractionCreate'
+});
+
+export default {
+    name: Events.InteractionCreate,
+    once: false,
+    async execute(interaction) {
+        if (interaction.isChatInputCommand()) {
+            const command = interaction.client.commands.get(interaction.commandName);
+            if (!command) {
+                log.warn({ command: command }, 'No such command was found');
+                return;
+            }
+
+            try {
+                await command.execute(interaction);
+            } catch (err) {
+                if (err instanceof AppError || err.isOperational) {
+                    log.warn({ command: interaction.commandName }, err.message);
+                    return AppError.errorReply(interaction, err.message);
+                }
+
+                log.error({ err: err, commnad: interaction.commandName }, 'Unexpected error occurred while executing the command');
+                await AppError.errorReply(interaction, 'Unexpected error occurred while executing the command');
+            }
+        }
+    }
+}
