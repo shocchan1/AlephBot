@@ -2,10 +2,10 @@ import { createChildLogger } from "../utils/log.js";
 
 const log = createChildLogger({ system: 'mainSys', module: 'ShutdownManager' });
 
-export function gracefulShutdown() {
+export function gracefulShutdown(client, db) {
     let isShuttingDown = false;
 
-    async function shutdown({ signal, exitCode = 0, client, db } = {}) {
+    async function shutdown({ signal, exitCode = 0 } = {}) {
         if (isShuttingDown) {
             log.info('Shutdown already in progress');
             return;
@@ -40,6 +40,7 @@ export function gracefulShutdown() {
             log.error({ err: e }, 'Failed to shutdown the app!');
 
             clearTimeout(forceTimeout);
+            log.flush();
             process.exit(1);
         }
     }
