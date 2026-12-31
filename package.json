@@ -5,9 +5,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node --env-file-if-exists=.env index.js",
-    "dev": "node --watch --env-file=.env index.js",
-    "deploy": "node --env-file=.env deploy-commands.js"
+    "start": "node --env-file-if-exists=.env main/index.js",
+    "dev": "node --watch --env-file=.env main/index.js",
+    "deploy": "node --env-file=.env main/deploy-commands.js"
   },
   "engines": {
     "node": ">=24.0.0"
