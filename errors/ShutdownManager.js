@@ -2,7 +2,7 @@ import { createChildLogger } from "../utils/log.js";
 
 const log = createChildLogger({ system: 'mainSys', module: 'ShutdownManager' });
 
-export function gracefulShutdown(client ,db) {
+export function gracefulShutdown() {
     let isShuttingDown = false;
 
     async function shutdown({ signal, exitCode = 0, client, db } = {}) {
