@@ -14,19 +14,20 @@ export default {
         if (interaction.isChatInputCommand()) {
             const command = interaction.client.commands.get(interaction.commandName);
             if (!command) {
-                log.warn({ command: command }, 'No such command was found');
+                log.warn({ command: interaction.commandName }, 'No such command was found');
+                await AppError.errorReply(interaction, 'No such command was found.');
                 return;
             }
 
             try {
                 await command.execute(interaction);
             } catch (err) {
-                if (err instanceof AppError || err.isOperational) {
-                    log.warn({ command: interaction.commandName }, err.message);
+                if (err instanceof AppError || err?.isOperational) {
+                    log.warn({ errCode: err.code, command: interaction.commandName }, err.message);
                     return AppError.errorReply(interaction, err.message);
                 }
 
-                log.error({ err: err, commnad: interaction.commandName }, 'Unexpected error occurred while executing the command');
+                log.error({ err: err, command: interaction.commandName }, 'Unexpected error occurred while executing the command');
                 await AppError.errorReply(interaction, 'Unexpected error occurred while executing the command');
             }
         }
