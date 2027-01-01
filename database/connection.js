@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { createChildLogger } from "../utils/logger.js";
+import { createChildLogger } from "../utils/log.js";
 import { config } from "../config/configurations.js";
 
 const log = createChildLogger({
@@ -26,7 +26,9 @@ export async function connectToDatabase() {
 
     try {
         await mongoose.connect(config.application.mongoURI);
+        return mongoose;
     } catch (err) {
         log.error({ err: err }, 'Unexpected error occurred while connecting to the database');
+        return null;
     }
 }

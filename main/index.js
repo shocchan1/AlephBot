@@ -10,7 +10,7 @@ await loadCommands(client);
 await loadEvents(client);
 await loadComponents(client);
 
-await connectToDatabase();
+const db = await connectToDatabase();
 
-gracefulShutdown(client);
+gracefulShutdown(client, db);
 client.login(config.discord.token);
