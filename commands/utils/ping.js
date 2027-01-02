@@ -1,4 +1,6 @@
-import { MessageFlags, SlashCommandBuilder } from "discord.js";
+import { SlashCommandBuilder } from "discord.js";
+import { getBotCondition } from "../../database/services/GuildService.js";
+import mongoose from "mongoose";
 
 export default {
     cooldown: 5,
@@ -7,9 +9,6 @@ export default {
         .setDescription('Reply with Pong!'),
 
     async execute(interaction) {
-        await interaction.reply({
-            content: 'Pong!',
-            flags: MessageFlags.Ephemeral
-        });
+        await interaction.reply(getBotCondition(interaction, mongoose));
     }
 }

@@ -6,9 +6,6 @@ import {
 } from "discord.js";
 
 export function getBotCondition(interaction, db) {
-    const ms = interaction.client.ws.ping;
-    const uptime = `<t:${Math.floor(Date.now() - interaction.client.uptime) / 1000}:R>`;
-    const memoryUsage = (process.memoryUsage().heapUsed / (1024 * 1024)).toFixed(1);
     const DB_STATUS = {
         0: 'Disconnected',
         1: 'Connected',
@@ -19,14 +16,18 @@ export function getBotCondition(interaction, db) {
     return new BotContainer()
         .addSectionComponents(
             new SectionBuilder().addTextDisplayComponents(
-                new TextDisplayBuilder().setContent('# **ALEPHBOT**\nBot health & connection overview.')
+                new TextDisplayBuilder().setContent('# **ALEPHBOT STATUS**\nBot health & connection overview.')
             ).setThumbnailAccessory(
                 new ThumbnailBuilder().setURL(interaction.client.user.displayAvatarURL({ extension: 'png', size: 512 }))
             )
         )
         .setSeparator()
-        .setText(`- **WebSocket Ping:** ${ms}ms\n- **Uptime:** ${uptime}\n- **Memory Usage:** ${memoryUsage} MB\n- **Database Status:** ${statusDb}`)
+        .setText([
+            `- **WebSocket Ping:** ${interaction.client.ws.ping}ms`,
+            `- **Uptime:** <t:${Math.floor((Date.now() - interaction.client.uptime) / 1000)}:R>`,
+            `- **Memory Usage:** ${(process.memoryUsage().heapUsed / (1024 * 1024)).toFixed(1)} MB`,
+            `- **Database Status:** ${statusDb}`].join('\n'))
         .setSeparator()
         .setText(`-# Requested by ${interaction.user.tag} | ComponentsV2`)
-        .toPayload();
+        .toPayload({ ephemeral: true });
 }
